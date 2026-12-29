@@ -818,7 +818,7 @@ argument_no_expr:
 ;
 
 argument:
-      expr                                                  { $$ = Node\Arg[$1, false, false]; }
+      expr                                                  { $$ = new Node\Arg($1, false, false, $this->getExprWrapperAttributes($1, #1)); }
     | argument_no_expr                                      { $$ = $1; }
 ;
 
@@ -1424,7 +1424,7 @@ inner_array_pair_list:
 ;
 
 array_pair:
-      expr                                                  { $$ = Node\ArrayItem[$1, null, false]; }
+      expr                                                  { $$ = new Node\ArrayItem($1, null, false, $this->getExprWrapperAttributes($1, #1)); }
     | ampersand variable                                    { $$ = Node\ArrayItem[$2, null, true]; }
     | list_expr                                             { $$ = Node\ArrayItem[$1, null, false]; }
     | expr T_DOUBLE_ARROW expr                              { $$ = Node\ArrayItem[$3, $1,   false]; }

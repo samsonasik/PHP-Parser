@@ -2094,7 +2094,7 @@ class Php8 extends \PhpParser\ParserAbstract
                  $self->semValue = new Node\ArgPlaceholder($self->semStack[$stackPos-(3-1)], $self->getAttributes($self->tokenStartStack[$stackPos-(3-1)], $self->tokenEndStack[$stackPos]));
             },
             344 => static function ($self, $stackPos) {
-                 $self->semValue = new Node\Arg($self->semStack[$stackPos-(1-1)], false, false, $self->getAttributes($self->tokenStartStack[$stackPos-(1-1)], $self->tokenEndStack[$stackPos]));
+                 $self->semValue = new Node\Arg($self->semStack[$stackPos-(1-1)], false, false, $self->getExprWrapperAttributes($self->semStack[$stackPos-(1-1)], $stackPos-(1-1)));
             },
             345 => static function ($self, $stackPos) {
                  $self->semValue = $self->semStack[$stackPos-(1-1)];
@@ -2872,7 +2872,7 @@ class Php8 extends \PhpParser\ParserAbstract
                  $self->semValue = array($self->semStack[$stackPos-(1-1)]);
             },
             625 => static function ($self, $stackPos) {
-                 $self->semValue = new Node\ArrayItem($self->semStack[$stackPos-(1-1)], null, false, $self->getAttributes($self->tokenStartStack[$stackPos-(1-1)], $self->tokenEndStack[$stackPos]));
+                 $self->semValue = new Node\ArrayItem($self->semStack[$stackPos-(1-1)], null, false, $self->getExprWrapperAttributes($self->semStack[$stackPos-(1-1)], $stackPos-(1-1)));
             },
             626 => static function ($self, $stackPos) {
                  $self->semValue = new Node\ArrayItem($self->semStack[$stackPos-(2-2)], null, true, $self->getAttributes($self->tokenStartStack[$stackPos-(2-1)], $self->tokenEndStack[$stackPos]));

@@ -763,6 +763,23 @@ abstract class ParserAbstract implements Parser {
         return $this->getAttributes($this->tokenStartStack[$stackPos], $this->tokenEndStack[$stackPos]);
     }
 
+    /**
+     * Reuse the six position attributes for a positional argument or unkeyed array item.
+     * Parentheses can extend the range and literals can carry additional attributes.
+     *
+     * @return array<string, mixed>
+     */
+    protected function getExprWrapperAttributes(Expr $expr, int $stackPos): array {
+        $attrs = $expr->getAttributes();
+        $start = $this->tokenStartStack[$stackPos];
+        $end = $this->tokenEndStack[$stackPos];
+        if (\count($attrs) === 6 && $attrs['startTokenPos'] === $start && $attrs['endTokenPos'] === $end) {
+            return $attrs;
+        }
+
+        return $this->getAttributes($start, $end);
+    }
+
     protected function getFloatCastKind(string $cast): int {
         $cast = strtolower($cast);
         if (strpos($cast, 'float') !== false) {
